@@ -17,20 +17,25 @@ build/
 .import_linter_cache/
 mutants/
 
-# Rigor yerel verileri (oturumlar, şablonlar, raporlar)
+# Rigor yerel verileri. v1 kalıcı oturum tutmaz ve durum dizini proje dışındadır (mimari §6.8);
+# bu kural proje içinde yanlışlıkla oluşan dosyalar için emniyettir.
 .rigor/
 
-# Yarışma şartnameleri, takım verileri ve özel notlar repoya girmez (tasarım §9).
-# Ayrıca burada durur: yerel hesap/istemci envanteri, ham araştırma dökümleri,
-# yeterlik setinin gizli payı, telif hakkı başkasına ait makale PDF'leri.
+# Yarışma şartnameleri, takımın gerçek verileri (S-34), botun araştırma dosyaları ve özel notlar repoya girmez
+# (K23). Ayrıca burada durur: yerel hesap/istemci envanteri, ham araştırma dökümleri, yeterlik setinin gizli
+# payı, telif hakkı başkasına ait makale PDF'leri.
 private/
 docs/private/
 
-# Makale ve şartname PDF'leri herkese açık depoya girmez; kaynakça bağlantıyla verilir.
-# (Depoya kasıtlı eklenecek bir PDF olursa: git add -f)
+# Makale, şartname ve takım dosyaları herkese açık depoya girmez; kaynakça bağlantıyla verilir.
+# xlsx test dosyaları depoda tutulmaz, test sırasında üretilir (faz planı F3).
+# (Depoya kasıtlı eklenecek böyle bir dosya olursa: git add -f)
 *.pdf
 *.docx
 *.xlsx
+# OpenRocket tasarım dosyaları takımın gerçek verisidir (S-34); arşivler özel veri taşıyabilir.
+*.ork
+*.zip
 
 # API anahtarları ve sırlar (K14: anahtarlar ortam değişkeninden okunur; dosyaya yazılırsa repoya girmesin)
 .env
@@ -39,7 +44,8 @@ docs/private/
 *.pem
 *.key
 
-# Claude Code: kişisel yerel ayarlar (proje ayarı .claude/settings.json repoda kalabilir)
+# Claude Code: kişisel yerel ayarlar. Proje ayarı .claude/settings.json repoda; içindeki eklenti satırlarının
+# kişisel ayara taşınması sahip onayı bekliyor (mimari T-10, S-30).
 .claude/settings.local.json
 
 # Geliştirme araçlarının yerel çıktıları (isteğe bağlı araçlar; çıktıları yereldir, repoya girmez)

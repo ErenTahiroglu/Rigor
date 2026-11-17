@@ -2,8 +2,9 @@
 
 - **Yazar:** Eren Tahiroğlu (sahip), tasarım taslağı kodlama ajanıyla
 - **Tarih:** 2026-11-11
-- **Durum:** Taslak. Sahip 2026-11-11'de on üç öneriyi onayladı (§2). Taze gözlü incelemenin (üç ajan) bulguları
-  işlendi (§11).
+- **Durum:** Taslak. Sahip 2026-11-11'de on üç öneriyi onayladı (§2); 2026-11-18'de S-33 … S-36'yı ekledi. İki taze
+  gözlü incelemenin bulguları işlendi (§11, §11.1). Kod yazılmadan önce F0'daki envanter ve uygulama sözleşmesi
+  gerekir (§11.1).
 - **Yerini aldığı belge:** [`2026-11-07-rigor-design.md`](2026-11-07-rigor-design.md). Çakışmada bu belge geçerlidir.
   Eski belgenin bu belgede ele alınmayan ayrıntıları (ör. §5.3 roket envanteri, §6.10 OpenRocket kuralları, §8.1
   Python sürümü incelemesi) bu belgeyle çelişmedikçe geçerli kalır ve "eski §5.3" diye anılır.
@@ -35,10 +36,10 @@ kanıtın gücünü söyleyen bir etiket koyar ya da cevap vermeyi reddeder.
 
 - **Hedef kullanıcı [S]:** aracı GitHub'da bulup kuran bir yabancı; aboneliği ya da API anahtarı olmayabilir (S-1).
 - **Öncelik [S]:** v1'de yabancının ihtiyacı ile sahibin kendi kullanımı çatışırsa sahibinki önce gelir (S-18).
-  Sahibin kullanımları: TEKNOFEST roket hesapları (R1–R11), bir kripto alım-satım botunun ve Sentinax'ın matematiği.
+  Sahibin kullanımları: TEKNOFEST roket hesapları (R1–R10), bir kripto alım-satım botunun ve Sentinax'ın matematiği.
 - **Takvim [S]:** yok (S-19). Faz planı yalnızca bağımlılık sırası verir.
 
-## 2. Bu belgenin dayandığı sahip kararları (2026-11-11)
+## 2. Bu belgenin dayandığı sahip kararları (2026-11-11 ve 2026-11-18)
 
 Sahip, bir önceki turdaki on üç öneriyi "önerilerin uygun" diyerek onayladı. Karar kaydına S-20 … S-32 olarak
 işlendi.
@@ -46,7 +47,7 @@ işlendi.
 | No | Karar |
 | --- | --- |
 | S-20 | v1'de `PROVEN` (KANITLANDI) kapalı. Kod değişmeden açılamaz; ayarla açılamaz. |
-| S-21 | v1'in kabul hesapları: roket R1–R11; kripto botu ve Sentinax için B1 (formül denetimi) ve B2 (bağımsız yeniden hesap). |
+| S-21 | v1'in kabul hesapları: roket R1–R11 (S-33 ile R1–R10); kripto botu ve Sentinax için B1 (formül denetimi) ve B2 (bağımsız yeniden hesap). |
 | S-22 | Lean 4 arka ucu (K26) v1'den ertelenir; iptal edilmez (F12). |
 | S-23 | v1 girdileri: doğrudan matematik (katı ayrıştırıcı) ve kurucu API. Doğal dil yolu v1'den sonraki ilk fazdır (F6). |
 | S-24 | "Bilmiyorum" cevabı: Rigor çözer; etiket yalnızca çıkarılan denklemi kapsar; özet kutusu "tanımı kullanıcı onaylamadı" yazar; eksik bir değer varsa sonuç asla geçerli verilmez (K4 korunur). |
@@ -58,6 +59,10 @@ işlendi.
 | S-30 | Depoda yalnızca belgelenmiş ve isteğe bağlı bir araç listesi olur; proje ayarıyla otomatik eklenti, kanca ya da MCP sunucusu açılmaz. |
 | S-31 | Taze gözlü (Red Team) incelemeler yalnızca kritik faz geçişlerinde yapılır; inceleme ajanları daha ucuz modelle çalışır, birleştirmeyi ana ajan yapar. |
 | S-32 | Çıktı: tasarım `docs/design/`, faz planı `docs/plans/` altında iki yeni dosya; eski tasarıma "yerini aldı" notu; commit için ayrıca onay. |
+| S-33 | R11 (PMF oranı ve ilave puan bantları) v1 kabul hesaplarından çıkar ve F14'e taşınır (2026-11-18). Gerekçe: dayandığı şartname maddeleri 4.11.3 ve 4.12.3 yalnızca A6 ve A7 kategorileri içindir; takım A2'dedir (K12). S-21'deki roket kapsamı R1–R10 olur. |
+| S-34 | Takımın gerçek TEKNOFEST verileri (kütle bütçesi, geometri, OpenRocket dosyası, paraşüt ve ayırma değerleri) sonra eklenir (2026-11-18). F3'teki yerel kabulü bekletir; envanteri ve F1'i bekletmez. |
+| S-35 | Ayrıştırıcıda tamsayı en çok 4.000 basamak olur (2026-11-18). Gerekçe: CPython 4.300 basamağın üstünü zaten reddeder; sınır onun altında kalır. |
+| S-36 | v1.0.0 gerçek takım verileri gelene kadar bekler (2026-11-18). K-2'nin yerel kabul adımı yapay dosyayla geçilemez. |
 
 **S-23'ün yorumu [Ö]:** S-23 formülün nereden geldiğini sınırlar. Dosyalar (`.eng`, xlsx, CSV) formül getirmez,
 verilen değerleri getirir; S-21'in istediği R2, R4 ve B2 bu yüzden v1'dedir. Çağıran ajanın JSON olarak yazdığı IR
@@ -187,7 +192,9 @@ Sürümler 2026-11-11'de PyPI ve GitHub'dan okundu **[K]**. Kesin sürümler `uv
 | `mutmut` | 3.8.1 | BSD-3 | Yalnızca denetleyici ve köprüde mutasyon testi: testler, koddaki küçük bir bozulmayı yakalıyor mu (G-10). K-1 kapısında | Yok |
 | `gitleaks` | 8.30.1 (yerel) | MIT | Depo herkese açık; commit ve push öncesi elle sır taraması (`--redact`) | Yok |
 
-Kapı kontrol listesinde, kurulu araç olmadan: `pip-audit` 2.10.1 (Apache-2.0) `uvx` ile o an çalıştırılır; çalışma
+Kapı kontrol listesinde, kurulu araç olmadan: `pip-audit` 2.10.1 (Apache-2.0) `uvx` ile o an çalıştırılır. Proje
+bağımlılıkları kilit dosyasından verilir (`uv export --no-dev --no-hashes` çıktısı `-r` ile; yalnızca `uvx pip-audit`
+kendi araç ortamını tarar). Çalışma
 anı bağımlılıklarında bilinen açıkları arar; ağ ister (K-2, K-3).
 
 CI: GitHub Actions, macOS ve Linux, Python 3.12, 3.14, 3.15 (K11, S-27). CI depo kodunu GitHub'da çalıştırır; depo
@@ -203,7 +210,7 @@ Her bağımlılık onu ilk gerektiren fazda eklenir (G-Z12):
 | F2 | `mcp` | 2.3.0 |
 | F3 | `scipy`; xlsx okuyucu (aday `openpyxl` **[V]**) | 1.18.1 |
 
-- Eski tasarım z3'ün 4.x serisini sınamıştı; 5.x ile yeniden sınanır **[V]** (F0).
+- Eski tasarım ve araştırma notları z3-solver 5.3.3'ü sınamıştı; 5.4.1.0 ile yeniden sınanır **[V]** (F0).
 - Bütün bağımlılıkların Python 3.15 ve iki işletim sisteminde kurulup içe aktarılabildiği F0'da sınanır **[V]**.
   Biri kurulamazsa birincil sürümün 3.14'e inmesi sahibin kararıdır (K11'i değiştirir).
 - Yeni bir çalışma anı bağımlılığı ancak faz planında gerekçesiyle eklenir.
@@ -299,7 +306,7 @@ src/rigor/
   runner/                çözücüyü alt süreçte, kaynak sınırlarıyla çalıştırır; kaynak olaylarını üretir
   report/                Markdown rapor, gömülü olay listesi ve kanıt; dört alanlı kutu; yeniden denetim
   domains/
-    rocket/              R1–R11, .eng / xlsx / CSV okuyucular, OpenRocket CSV karşılaştırması
+    rocket/              R1–R10, .eng / xlsx / CSV okuyucular, OpenRocket CSV karşılaştırması
     finance/             B1 formül denetimi, B2 mutabakat, Sentinax hazırlık özeti
   sdk.py · cli.py · mcp/ ince kabuklar
 tests/
@@ -359,7 +366,10 @@ denemek bir yol sayılmaz. Hangi yol çiftlerinin bağımsız sayıldığı, say
 ve sınır testleri kümesi sürümlü politika dosyasında sayıyla yazılır (F1). Raporda iki yolun ortak bileşenleri
 adıyla listelenir.
 
-**Tavanlar:** alan paketi hesap başına en yüksek etiketi veri olarak taşır; etiket tavanı aşıyorsa tavana indirilir.
+**Tavanlar:** alan paketi hesap başına en yüksek etiketi veri olarak taşır. Etiket tavanı aşıyorsa tavana ancak
+tavandaki etiketin kendi koşulları da sağlanıyorsa indirilir (ör. `CROSS_VALIDATED` tavanı için iki bağımsız yol
+`AGREE` olmalı). Sağlanmıyorsa sonuç `REFUSED(CEILING_REFUSED)` olur; yapılmamış bir doğrulama iddia edilmez
+(2026-11-18 inceleme).
 Kullanıcıya gösterilmeyen iç sıra (`PROVEN > CERTIFIED > CROSS_VALIDATED > REFUSED`) yalnızca bunun içindir.
 
 #### 6.4.1. Ret nedenleri (v1)
@@ -388,14 +398,15 @@ Denetleyici bir özelliği kanıtlayamıyorsa o soru `CERTIFIED` alamaz. "Çöz"
 "çözüm kümesi" diye değil "doğrulanmış adaylar" diye sunulur ve en çok `CROSS_VALIDATED` alır (bağımsız iki yol
 kümeyi aynı bulduysa).
 
-**Denetleyicinin kapsamı [Ö]** (G-4, G-Z4): F0'da v1 kabul envanterinin (R1–R11, B1, B2) her hesabı için "hangi
+**Denetleyicinin kapsamı [Ö]** (G-4, G-Z4): F0'da v1 kabul envanterinin (R1–R10, B1, B2) her hesabı için "hangi
 özellik, hangi denetleyici yeteneği" tablosu çıkarılır. Denetleyicinin v1 kapsamı tam olarak bu tablonun gerektirdiği
 yeteneklerin birleşimidir; tabloda karşılığı olmayan yetenek yazılmaz. Aday yetenekler:
 
 - Rasyonel ve tamsayı aritmetiği: dört işlem, tamsayı üs, karşılaştırma, profildeki `mod` işlemleri.
 - `Decimal` politikasının yeniden oynatılması: hassasiyet, yuvarlama modu, işlem sırası ve yuvarlama noktaları
   sertifikanın parçasıdır (Y-10).
-- Rasyonel aralık iddiaları: ör. `v ∈ [a, b]` iddiası, `v² = X` ise `a² ≤ X ≤ b²` ile denetlenir.
+- Rasyonel aralık iddiaları: ör. `v ≥ 0` ve `v² = X` için `v ∈ [a, b]` iddiası, `0 ≤ a ≤ b` ve `a² ≤ X ≤ b²` ile
+  denetlenir. Alt sınır negatifse kural geçersizdir; işaret durumları ayrı kurallarla yazılır.
 - ℚ üzerinde polinom özdeşliği; payda sıfır olmama yükümlülüğüyle rasyonel fonksiyon özdeşliği.
 - SI birim dönüşümleri, kendi rasyonel katsayı tablosuyla (pint'ten bağımsız), yalnızca envanterdeki birimler.
 
@@ -403,14 +414,19 @@ Envanterde denetleyicinin kapsamadığı hesabın tavanı baştan `CROSS_VALIDAT
 `log` gibi işlemler için denetleyiciye yetenek eklemek ayrı bir faz kararıdır; F3 ya da F4 içinde sessizce eklenmez.
 Eski §5.3'te `PROVEN` yazan satırlar v1'de otomatik olarak `CERTIFIED` olmaz.
 
-**İzin listesi:** denetleyicinin içe aktarabileceği modüller tek dosyada yazılır (öneri: `fractions`, `decimal`,
-`dataclasses`, `enum`, `typing`). import-linter sözleşmesi ve ayrı süreçteki `sys.modules` testi o dosyayı okur.
-Kanonik JSON ve SHA-256 denetleyicide değil köprüdedir.
+**İçe aktarma kuralı:** denetleyicinin doğrudan içe aktarabileceği modüller tek dosyada yazılır (öneri: `fractions`,
+`decimal`, `dataclasses`, `enum`, `typing`). Bu modüller dolaylı olarak başka standart modüller yükler (`re`, `math`,
+`numbers` …); bu yüzden çalışma anı testi küme eşitliği değil yasak listesidir: hiçbir üçüncü taraf paket, hiçbir
+`rigor.*` modülü ve hiçbir yasaklı standart modül (`socket`, `subprocess`, `os`, `importlib` …) yüklenmez **[Ö]**
+(2026-11-18 inceleme). Üç katman: import-linter (statik deyimler); denetleyici kaynağında `__import__` ve
+`import_module` yasağı (AST taraması); ayrı süreçte denetleyici testleri çalışırken `sys.addaudithook` ile içe aktarma
+olaylarının kaydı. Kanonik JSON ve SHA-256 denetleyicide değildir; `ir/` içindedir ve köprü onu kullanır.
 
 **Denetleyicinin kendi doğruluğu [Ö]** (G-10): yalnızca standart kütüphane kullanmak doğruluğun kanıtı değildir.
 Üç ayrı test: (1) üretilmiş sahte sertifikalar (her özellik × her alan için, tür başına en az 50) reddedilmeli;
 (2) Hypothesis ile rastgele ifadelerde SymPy ve flint'e karşı farklılık testi; (3) denetleyici ve köprüde mutasyon
-testi.
+testi. `mutmut` 3.x fonksiyon gövdelerini bozar, modül düzeyindeki sabitleri bozmaz; bu yüzden denetleyicinin birim
+tablosu ve sabitleri ayrı veri testleriyle (her katsayı bağımsız bir kaynaktan) doğrulanır.
 
 ### 6.6. Girdi yolları
 
@@ -443,7 +459,7 @@ değeri sonraki çağrıda verirse değer `VIA_AGENT_UNVERIFIED` olarak kaydedil
 v1'de onay sorulmaz (§2, S-24'ün yeri). Kutu formülün yazarını ve kaynağını yazar; formülü kullanıcıdan başkası
 getirdiyse "Kapsam: yalnızca gösterilen denklem; tanımı kullanıcı onaylamadı" satırı her zaman vardır.
 
-F6 için bağlayıcı kurallar **[Ö]**, bugünden yazılır ki F6 planı bunlardan sapmasın:
+F6 için kurallar **[Ö]**, bugünden yazılır; F6 planı bunlardan sapacaksa önce gerekçesiyle bu belgeyi değiştirir:
 
 - Onay durumları: `CONFIRMED`, `CORRECTED`, `DELEGATED` ("bilmiyorum"), `REJECTED`, `ECHO_ONLY`, `AGENT_ASSERTED`.
 - `CONFIRMED` ve `CORRECTED` yalnızca `responding_principal = user` olan güvenilen bir onay bağdaştırıcısından
@@ -481,22 +497,46 @@ Varsayılan değerler **[Ö]**, F1'de ölçülüp sabitlenir; politika dosyasın
 | --- | --- |
 | İfade metni uzunluğu | 10.000 karakter |
 | Ağaç derinliği | 200 |
-| Tamsayı basamak sayısı | 10.000 |
+| Tamsayı basamak sayısı | 4.000 **[S]** (S-35). CPython 4.300'ün üstünü zaten reddeder **[K]** |
+| Ardışık tekli operatör (`+`, `-`, `~`, `not`) | 8 |
+| Üs zinciri (`a**b**c…`) halka sayısı | 8 |
+| Parantez derinliği | 100 (CPython 200'ün üstünü `SyntaxError` ile reddeder) |
+| Ağaç derinliği (birleşmeli `+` ve `*` zincirleri düzleştirilmiş) | 200 |
 | Üs büyüklüğü | 10.000 |
 | Çözücü alt süreci süresi | çağrı başına yapılandırılır; sonsuz değil (K2) |
-| Çözücü alt süreci belleği | işletim sistemi sınırıyla (`resource.setrlimit`) |
+| Çözücü alt süreci belleği | Linux: `RLIMIT_AS`. macOS: `setrlimit` bellek sınırı çalışmaz **[K]** (2026-11-18 yerel deney: `ValueError`, 1 GiB ayırma başarılı); üst süreç alt sürecin RSS değerini yoklar ve sınırda süreç grubunu öldürür; Z3 için ayrıca `memory_max_size`. Mekanizma F1 planında sabitlenir |
 
 Sınır aşılırsa `REFUSED(RESOURCE_LIMIT)` ve hangi sınırın aşıldığı yazılır.
+
+**Ayrıştırıcının çökmemesi [Ö]** (2026-11-18; sahip "çöz" dedi). Sorun **[K]**: `ast.parse`, uzunluk sınırının içinde
+kalan bazı girdilerde çöker. Python 3.12.16 ve 3.14.3'te aynı eşikler ölçüldü: yaklaşık 5.975 ardışık tekli operatörde
+ve 2.989 halkalı üs zincirinde `MemoryError`; 201 iç içe parantezde `SyntaxError`; çok uzun toplam zincirinde
+`RecursionError`. Çözüm üç katmandır:
+
+1. **Ön süzgeç:** `ast.parse`'tan önce, özyineleme kullanmayan `tokenize` ile metin taranır. Uzunluk, ASCII, sayı
+   basamağı, parantez derinliği, ardışık tekli operatör ve üs zinciri sınırları burada uygulanır. Derin girdi
+   ayrıştırıcıya hiç ulaşmaz.
+2. **Yakalama:** `ast.parse` yine de `SyntaxError`, `MemoryError` ya da `RecursionError` verirse sonuç
+   `PARSE_REJECTED` ya da `RESOURCE_LIMIT` olur. Bu ikinci savunma hattıdır; ön süzgeç doğruysa kullanılmaz.
+3. **Yinelemeli yürüyücü:** IR'a çeviren yürüyücü özyineleme kullanmaz; derinliği kendi yığınıyla ölçer. Birleşmeli
+   `+` ve `*` zincirleri düzleştirilir; bu yüzden 2.500 terimli bir toplam reddedilmez.
+
+Kanıt: [`../research/evidence/ayristirici_onsuzgec_kaniti.py`](../research/evidence/ayristirici_onsuzgec_kaniti.py).
+Betik 21 vakada (13 kötü, 8 iyi girdi) iki sürümde de doğru sonuç verdi; hiçbir vakada yakalanmamış hata yok. Betik
+ürün kodu değildir; F1'deki ayrıştırıcı bu sınırları ve vakaları test olarak devralır. Python 3.15'te eşikler F0'da
+yeniden ölçülür **[V]**.
 
 ### 6.11. Alan paketleri
 
 v1'de alan paketleri düz modüllerdir; ortak bir `DomainPack` protokolü yoktur. Protokol, iki gerçek paket görüldükten
 sonra F13'te çıkarılır (G-Z7). Çekirdeğin alanları bilmediği mimari testle korunur.
 
-- **`rocket`:** R1–R11 (eski §5.3). Hesap başına en yüksek etiket F0'daki envanter tablosundan gelir (§6.5).
+- **`rocket`:** R1–R10 (eski §5.3; R11 S-33 ile F14'te). Hesap başına en yüksek etiket F0'daki envanter tablosundan gelir (§6.5).
   R5 ve R6 sayısal ODE: iki bağımsız yol SciPy `solve_ivp` ve mpmath `odefun` (Taylor serisi; ayrı kütüphane,
-  ayrı derleyici modülü) **[V]** (F3'te R6 ölçeğinde süre ve doğruluk ölçülür; uymazsa ikinci yol yeniden seçilir
-  ve bu belge güncellenir). Yakınsama için adım yarılama her yolda ayrıca yapılır. OpenRocket karşılaştırması
+  ayrı derleyici modülü) **[V]**. Risk (2026-11-18 inceleme): `odefun` Taylor yöntemidir ve düzgün sağ taraf ister;
+  itki tablosu, yanma sonu, rampa çıkışı ve Cd(Mach) tablosu sağ tarafı kırar; olay bulma (tepe noktası) yoktur.
+  Bu yüzden ya her düzgün parça için ayrı `odefun` (kırılma noktalarında yeniden başlatma) ya da kesin aritmetikle
+  sabit adımlı RK4 ve Richardson kestirimi kullanılır. Seçim F3'ün ilk işinde ölçümle yapılır ve bu belgeye yazılır. Yakınsama için adım yarılama her yolda ayrıca yapılır. OpenRocket karşılaştırması
   CSV'den; fark bilgi olarak raporlanır, etiketi belirlemez (K17, m-7).
 - **`finance`:** B1 formül denetimi (formül ile kaynakçadaki tanımın `IDENTITY` iddiası), B2 bağımsız yeniden hesap:
   aynı formül çıktı dosyasının her satırına uygulanır; `Decimal` politikası birebir (`POLICY_OUTPUT`), kapalı formlu
@@ -535,7 +575,8 @@ o günkü politikayla kabul edildi mi, bugünküyle ediliyor mu (Y-15'in ilk iş
 
 - v1'de Rigor hiçbir ağ çağrısı yapmaz **[S]** (S-29'un çalışma anına uygulanması **[Ö]**).
 - Test düzeneği (F0): ana süreçte soket bağlantısı engellenir; `rigor.runner`'ın başlattığı alt süreçler aynı
-  engeli bir başlangıç modülüyle (`sitecustomize`) devralır; Linux CI'da paket ayrıca ağ ad alanı olmadan çalıştırılır
+  engeli `rigor.runner`'ın açıkça verdiği bir önyükleme koduyla alır (`sitecustomize` kendiliğinden devralınmaz: `-I`
+  ve `-S` onu atlar, başka bir `sitecustomize` öne geçebilir); bu bir test düzeneğidir, güvenlik sınırı değildir; Linux CI'da paket ayrıca ağ ad alanı olmadan çalıştırılır
   **[V]** (GitHub'ın Linux makinelerinde yetkisiz ağ ad alanı açılabildiği F0'da sınanır). Düzeneğin kendi testi:
   ana süreçte ve alt süreçte bilerek açılan bir bağlantı testi düşürmelidir.
 - `rigor doctor` ağ kullanmaz; yalnızca yerel arka uçları yükleyip sürümlerini yazar (eski §8.1).
@@ -573,7 +614,7 @@ Sonraki fazların kırmaması gereken, v1'de dışarıya açılan şeyler **[Ö]
 - Girdi: kurucu API, katı ayrıştırıcı (SDK, CLI, MCP), `.eng` / xlsx / CSV dosyaları.
 - Çekirdek: IR, işlem anlamı profili, birim, yapı ve tanımlılık kapıları, SymPy / Z3 / Arb, bağımsız denetleyici ve
   köprü, soru türüne bağlı iddia özellikleri, karar tablosu.
-- Roket R1–R11, OpenRocket CSV karşılaştırması; finans B1 ve B2 (bot ve Sentinax), Sentinax hazırlık özeti.
+- Roket R1–R10, OpenRocket CSV karşılaştırması; finans B1 ve B2 (bot ve Sentinax), Sentinax hazırlık özeti.
 - Arayüzler: Python SDK; `rigor doctor | solve | audit | reconcile | report | verify`; MCP araçları `rigor_solve`,
   `rigor_audit_formula`, `rigor_reconcile`, `rigor_report`; hepsi eşzamanlı.
 - Platform: macOS ve Linux; Python 3.12, 3.14, 3.15.
@@ -591,7 +632,7 @@ Sonraki fazların kırmaması gereken, v1'de dışarıya açılan şeyler **[Ö]
 | Optimizasyon: HiGHS, CVXPY, LP dual, MILP ve KKT profilleri (Y-11) | F11 |
 | Lean 4 (K26) | F12 |
 | `DomainPack` protokolü, alan uyarlama araçları (`rigor domain new / verify / bench`), `fluids` paketi, PDE, geniş alan altın seti | F13 |
-| Windows, DeepSeek Harness (A-9), birinci sınıf İngilizce, roket R12–R14 | F14 |
+| Windows, DeepSeek Harness (A-9), birinci sınıf İngilizce, roket R11–R14 (R11: S-33) | F14 |
 
 ## 8. V1 sonrası hedefler
 
@@ -616,6 +657,7 @@ Sonraki fazların kırmaması gereken, v1'de dışarıya açılan şeyler **[Ö]
 | D-10 | Pydantic 2.14'te `frozen` | Deney | F0 |
 | T-10 | Proje ayarından eklentilerin çıkarılması | Sahip | Hiçbir faz; S-30'un uygulanması |
 | — | v1 finans envanterinin sahipçe dondurulması | Sahip | F0 çıkışı |
+| — | Uygulama sözleşmesi belgesi: IR şeması, dilbilgisi, sayı okuma, soru türleri, sertifika biçimleri, `decide_label` girdisi, politika şeması, süreç sınırı, rapor şeması (faz planı F0 iş 3) | Tasarımcı | F1 planı |
 
 A-2, A-3, A-5, A-8, A-11, A-12, A-13, A-14 S-20 … S-27 ile kapandı.
 
@@ -681,3 +723,32 @@ Faz planına giden bulgular (G-I3 … G-I7, G-I11, G-I13 … G-I15) planın kend
   v1 kabul hesabıdır; katsayıyı pint verirse `CERTIFIED`'ın güveni pint'e geçer.
 - **G-Z6 `mypy` kapsamı yalnızca denetleyici ve etiketler olsun:** kapsam güven tabanının tamamıdır (§6.3), çünkü
   ayrıştırıcı ve köprü de etiketin doğruluğunu belirler.
+
+### 11.1. Uygulama öncesi açık taraması (2026-11-18)
+
+**Yöntem:** sahip "kodu geliştirmek için kritik bir açık var mı, EGM ve Superpowers ile bak" dedi. Ölçüt olarak
+Superpowers `writing-plans` becerisi kullanıldı: bir uygulama planı her görev için dosyayı, adı ve imzayı, belgenin
+sabitlediği değerleri ve testleri yazabilmelidir. Üç EGM ajanı ucuz modelle (`sonnet`), birbirini görmeden çalıştı:
+uygulamaya hazırlık (15 bulgu), anlaşılırlık testi (paraphrase + 10 soru), teknik doğruluk (14 bulgu). Ana ajan yerel
+deneyler yaptı ve bulguları birleştirdi.
+
+**Sonuç:** kritik açık var. Tasarım neyin yapılacağını söylüyor, ama F1 planının uyduramayacağı şema, tip ve davranış
+kararlarının çoğunu söylemiyor. Bu kararlar faz planında F0 iş 3 "uygulama sözleşmesi belgesi" olarak toplandı (11
+bölüm). Envanter (F0 iş 2) ve uygulama sözleşmesi yazılmadan F1 planı yazılmaz.
+
+**Yerel deneyle doğrulananlar [K]** (Python 3.14.3, macOS 27.2.1):
+
+- `resource.setrlimit` ile bellek sınırı macOS'ta konamıyor (`ValueError`); 1 GiB ayırma başarılı. §6.10 düzeltildi.
+- CPython 4.300 basamaktan uzun tamsayıyı ayrıştırırken reddediyor; §6.10'daki 10.000 basamak sınırına ulaşılamıyordu.
+  Düzeltildi.
+- 10.000 karakterlik tekli eksi zinciri ayrıştırıcıda `MemoryError` veriyor; 201 iç içe parantez `SyntaxError`
+  veriyor. Ayrıştırıcı bu hataları yakalayıp `PARSE_REJECTED` ya da `RESOURCE_LIMIT` vermeli (sözleşme bölüm 2 ve 8).
+
+**Bu belgede hemen düzeltilenler:** aralık iddiası kuralı (yalnızca `0 ≤ a ≤ b` için geçerliydi; yanlış `CERTIFIED`
+üretebilirdi), tavan kuralı (yapılmamış doğrulamayı iddia edebiliyordu), denetleyici içe aktarma testi (küme eşitliği
+kurulamazdı; yasak listesi oldu), `sitecustomize` varsayımı, `pip-audit` komutu (kendi ortamını tarıyordu), ODE
+ikinci yolunun riski, `mutmut`'un sabitleri bozmaması, kanonik JSON'un yeri, z3 sürüm geçmişi, R5'in 1B ODE olması,
+S-21 ve S-numarası aralıkları.
+
+**Sahibin cevapları (2026-11-18):** tamsayı sınırı 4.000 basamak (S-35); ayrıştırıcının çökmesi çözülecek (§6.10'daki
+üç katman ve kanıt betiği); v1.0.0 gerçek takım verilerini bekler (S-36).

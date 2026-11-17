@@ -1197,7 +1197,7 @@ Bu bölüm bütün kararların tek listesidir. Durum sözlüğü:
 | S-18 | v1'de yabancı kullanıcının ihtiyacı ile sahibin kendi kullanımı çatışırsa sahibin kullanımı önce gelir | 2026-11-11 | Geçerli. A-1'i kapattı; erteleme sırasının "sahip önce" sürümü uygulanır. S-1 hedef kullanıcı olarak kalır |
 | S-19 | "Takvime gerek yok" | 2026-11-11 | Geçerli. Tasarımcı okuması: takvim ve kontrol noktası yapılmaz (B-6'nın kontrol noktası önerisi düştü; K16'nın "ayrıntılı takvim yapılmaz" kuralı korunur). A-5'e cevap sayılmadı |
 | S-20 | v1'de `PROVEN` kapalı | 2026-11-11 | Geçerli. A-5'i kapattı |
-| S-21 | v1 kabul hesapları: roket R1–R11; bot ve Sentinax için B1 ve B2 | 2026-11-11 | Geçerli. A-13'ü kapattı; finans envanteri F4'te formül formül yazılır |
+| S-21 | v1 kabul hesapları: roket R1–R11; bot ve Sentinax için B1 ve B2 | 2026-11-11 | Roket kısmı S-33 ile R1–R10 oldu. A-13'ü kapattı; finans envanteri F4'te formül formül yazılır |
 | S-22 | Lean (K26) v1'den ertelenir | 2026-11-11 | Geçerli. A-12'yi kapattı; F12 |
 | S-23 | v1'de doğrudan matematik (katı ayrıştırıcı) ve kurucu API; doğal dil yolu v1'den sonraki ilk faz | 2026-11-11 | Geçerli. A-11'i kapattı (PDF/DOCX v1'de yok; F9) |
 | S-24 | "Bilmiyorum": çöz; etiket yalnızca çıkarılan denklemi kapsar; kutu "tanımı kullanıcı onaylamadı" yazar; eksik değerde asla geçerli değil | 2026-11-11 | Geçerli. A-2'yi kapattı |
@@ -1209,6 +1209,10 @@ Bu bölüm bütün kararların tek listesidir. Durum sözlüğü:
 | S-30 | Depoda yalnızca belgelenmiş, isteğe bağlı araç listesi; proje ayarıyla otomatik eklenti, kanca ya da MCP yok | 2026-11-11 | Geçerli. `.claude/settings.json`'daki eklentilerin çıkarılması ayrıca onay bekliyor (mimari T-10) |
 | S-31 | Red Team incelemeleri yalnızca kritik faz geçişlerinde; inceleme ajanları daha ucuz modelle; birleştirmeyi ana ajan yapar | 2026-11-11 | Geçerli. Kapılar K-1 … K-4 (faz planı §2) |
 | S-32 | Mimari `docs/design/`, faz planı `docs/plans/` altına; eski tasarıma "yerini aldı" notu; commit için ayrıca onay | 2026-11-11 | Yapıldı: `docs/design/2026-11-11-rigor-mimari.md`, `docs/plans/2026-11-11-rigor-faz-plani.md` |
+| S-33 | R11 v1 kabul hesaplarından çıkar, F14'e taşınır ("Taşı") | 2026-11-18 | Geçerli. Gerekçe: R11'in dayandığı şartname 4.11.3 ve 4.12.3 yalnızca A6/A7 içindir; takım A2'de (K12). Doğrulama: `TEKNOFEST-2026_Roket_Yarışması_Şartnamesi` (66 sayfa) bölüm 4.11 "A6 Özgün Hibrit Motorlu", 4.12 "A7 Özgün Sıvı Motorlu" |
+| S-34 | Takımın gerçek TEKNOFEST verileri (kütle bütçesi, geometri, OpenRocket dosyası, paraşüt ve ayırma değerleri) sonra eklenecek | 2026-11-18 | Geçerli. F3 yerel kabulünü bekletir; envanteri ve F1'i bekletmez |
+| S-35 | Ayrıştırıcıda tamsayı en çok 4.000 basamak ("maks 4000 yapalım") | 2026-11-18 | Geçerli. CPython 4.300'ün üstünü reddeder; mimari §6.10 |
+| S-36 | v1.0.0 gerçek takım verileri gelene kadar bekler | 2026-11-18 | Geçerli. K-2'nin yerel kabul adımı yapay dosyayla geçilemez; faz planı §2 ve F5 |
 
 ### Rapor önerileri (kalem kalem onay bekliyor)
 
@@ -1333,7 +1337,11 @@ Diğer belgeler:
    (S-28).
 3. Bu belge resmî tasarım taslağına dönüştürülür; taslak yeniden taze gözle incelenir. **2026-11-11:** mimari belge
    ve faz planı yazıldı; inceleme sonucu mimari belgenin §11'inde.
-4. Tek revizyonda tasarım belgesi, yol haritası, Faz 1 planı ve README güncellenir.
+4. Tek revizyonda tasarım belgesi, yol haritası, Faz 1 planı ve README güncellenir. **2026-11-11:** mimari ve faz
+   planı yazıldı, eski belgelere "yerini aldı" notu düşüldü. **2026-11-18:** README v1 sözleşmesine göre yeniden
+   yazıldı; Faz 1 planı F0'da yeniden yazılacak.
+5. **2026-11-18'den sonra sıradaki iş (faz planı F0):** v1 kabul envanteri (iş 2), uygulama sözleşmesi belgesi
+   (iş 3), ardından F1 planı (iş 4). Gerçek takım verileri F3'te gerekir (S-34); v1.0.0 onları bekler (S-36).
 
 Birleştirme koşulu: 1. ve 2. adım bitmiş olmalı. Açık kalan her nokta tasarıma "açık" diye ve fail-closed varsayılanla
 yazılır (ör. A-4 için A seçeneği).

@@ -48,12 +48,12 @@ Her kapıda dört adım:
 
 1. **Otomatik ölçütler:** fazın otomatik kabul ölçütlerinin hepsi macOS ve Linux CI'da, Python 3.12, 3.14, 3.15'te
    yeşil.
-2. **Sahip yerel kabul kaydı:** sahibin gerçek dosyalarıyla yapılan kabul (dosyalar `docs/private/` altında, depoya
+2. **Sahip yerel kabul kaydı:** K-2'de zorunludur; yapay dosyayla geçilemez (S-36). Sahibin gerçek dosyalarıyla yapılan kabul (dosyalar `docs/private/` altında, depoya
    girmez) karar kaydına yazılır: tarih, dosya özetleri (SHA-256), sonuç. Her yerel kabulün CI'da aynı şemalı yapay
    bir eşdeğeri vardır (G-I6).
 3. **Taze gözlü inceleme (EGM):** yalnızca o kapının riskine bakan en çok üç inceleme ajanı, ucuz modelle
    (`model: "sonnet"`); birleştirmeyi ana ajan yapar (S-31). Çözülmemiş engelleyici bulgu kalmaz.
-4. **Güvenlik:** `gitleaks` (`--redact`) temiz; K-2 ve K-3'te ayrıca `uvx pip-audit` ile çalışma anı
+4. **Güvenlik:** `gitleaks` (`--redact`) temiz; K-2 ve K-3'te ayrıca `pip-audit` ile (komut: mimari §5.2) çalışma anı
    bağımlılıklarında bilinen yüksek önemde açık yok ya da her biri gerekçesiyle kayıtlı. K-1'de denetleyici ve
    köprüde mutasyon testi (`mutmut`): hayatta kalan her mutant ya öldürülür ya gerekçesiyle kayıtlıdır.
 
@@ -82,25 +82,53 @@ büyütülebilir.
 
 - **Kapsam:** kod yazılmadan önceki işler: belgeler, envanter, geliştirme ortamı, test altyapısı.
 - **İşler:**
-  1. Eski tasarım, yol haritası ve Faz 1 planına "yerini aldı" notu; karar kaydına S-20 … S-32 (bu turda yapıldı).
-  2. **v1 kabul envanteri** (G-I7, G-Z12c): R1–R11 ve kripto botu ile Sentinax formüllerinin tek tek listesi. Her
+  1. Eski tasarım, yol haritası ve Faz 1 planına "yerini aldı" notu; karar kaydına S-20 … S-36 (yapıldı).
+  2. **v1 kabul envanteri** (G-I7, G-Z12c): R1–R10 (R11 S-33 ile F14'te) ve kripto botu ile Sentinax formüllerinin tek tek listesi. Her
      satır için: soru türü, istenen iddia özellikleri, gereken denetleyici yeteneği, en yüksek etiket, karşılaştırma
      toleransı (sayıyla), kaynakçadaki referans tanım. Denetleyicinin kapsamadığı satırın tavanı `CROSS_VALIDATED`.
      Finans satırları sahibin onayıyla dondurulur; değişiklik sahibe bağlı. Bot adı açık belgelerde anonim (K23).
-  3. Faz 1 TDD planını bu plana ve envantere göre yeniden yazmak (B-8). Planda mimari §6.1–§6.16'nın her maddesi bir
+  3. **Uygulama sözleşmesi belgesi** (2026-11-18 incelemesi; `docs/design/` altında yeni dosya). F1 planının
+     uyduramayacağı kararları tip, ad ve değerle yazar:
+     1. IR şeması: düğüm sınıfları ve alan tipleri, işlem adları, birimli değer, `Table`, aralıklı girdi,
+        `given` / `unknown`; kanonik JSON kuralları (anahtar sırası, sayı kodlaması); `schema_version` değeri.
+     2. Katı ayrıştırıcı dilbilgisi: izinli fonksiyon ve sabit adları; sayı sözdizimi (`1e-3`, `.5`, `1_000`, `0x10`,
+        `1j`); değişken adı kuralı (yalnızca ASCII; NFKC dönüşümüne karşı ön süzgeç); zincirli karşılaştırma;
+        `%` ve `//`'ün hangi profil işlemine eşlendiği; çözülecek değişkenin veriliş biçimi; kanonik yazım (köprünün
+        geri yazımı bu biçimi kullanır); ön süzgeç kuralları (mimari §6.10, kanıt betiği).
+     3. Sayı okuma: sayılar `ast` düğümünden değil kaynak metin diliminden okunur (`0.1` kesin `1/10`); SDK'ya verilen
+        `float` reddedilir ya da açık bir dönüşüm ister; JSON ve CSV sayıları, `NaN`, `inf`; varsayılan `Decimal`
+        bağlamı (hassasiyet, yuvarlama modu, tuzaklar, `Emin` / `Emax`).
+     4. Soru türleri sıralaması (enum): hesapla, çöz, tek çözüm, özdeşlik, eşitsizlik ve ∀ iddiası, denklem sistemi,
+        B2 satır mutabakatı; her biri için istenen özellikler ve alan değerleri (ℚ, ℤ, ℝ, aralık).
+     5. Sertifika biçimleri: özellik × alan tablosu (sertifika türü ya da "v1'de sertifikalanamaz"); B1'de karşı
+        örneğin sertifika sayılıp sayılmadığı; çözücü ile denetleyici arasındaki veri biçimi.
+     6. `decide_label` girdi kaydı (yol başına `EngineOutcome`, sertifika sonucu, kapı sonuçları, kaynak olayları,
+        tavan) ve her girdi durumunun ret koduna eşlemesi: çökme, `UNKNOWN`, süre aşımı, kapı sonuçları, boş aday
+        listesi, çözümsüz sistem, `rigor verify`'da şema uyuşmazlığı.
+     7. Politika dosyası şeması: biçim, sürüm kimliği, bağımsız yol çiftleri (soru türüne göre), tolerans alanlarının
+        anlamı, cebirsel hesaplar için sınır testleri kümesi.
+     8. Süreç sınırı: hangi kod alt süreçte, hangisi üst süreçte çalışır; alt süreç sonucunun serileştirme biçimi
+        (JSON; `pickle` yok) ve güvenilmeyen girdi sayılması; başlatma yöntemi (`spawn`); süreç grubu ve `killpg`;
+        platform başına bellek ve süre sınırı mekanizması (mimari §6.10); varsayılan süre ve kimin değiştirebildiği.
+     9. Rapor ve JSON çıktı şeması: alan adları ve tipleri, dört alanlı kutu, gömülü olaylar, saklanan kanıtın içeriği,
+        bütünlük özeti; `rigor verify`'ın iki sorusunun çıktısı. F2'nin arayüz sözleşmesi bunun üstüne kurulur.
+     10. Köken ayrıntıları: MCP'den verilen dosya yolunun kökeni; karışık kökenli sonuçta kutuya yazılan köken.
+     11. Güven tabanı dosya listesi (mypy ve mutasyon testinin kapsamı).
+  4. Faz 1 TDD planını bu plana, envantere ve uygulama sözleşmesine göre yeniden yazmak (B-8). Planda mimari §6.1–§6.16'nın her maddesi bir
      göreve eşlenir.
-  4. Proje ayarından eklentileri çıkarmak (T-10) — **sahip onayıyla**.
-  5. Geliştirme ortamı — **sahip onayıyla**, çünkü kurulum yapar: Python 3.15 (`uv python install`), `uv`
+  5. Proje ayarından eklentileri çıkarmak (T-10) — **sahip onayıyla**.
+  6. Geliştirme ortamı — **sahip onayıyla**, çünkü kurulum yapar: Python 3.15 (`uv python install`), `uv`
      güncellemesi, `pyproject.toml` (`requires-python = ">=3.12"`), geliştirme araçları (mimari §5.2), `uv.lock`.
-  6. **Bağımlılık matrisi** (G-I10): F1–F3'ün bütün çalışma anı bağımlılıkları (mimari §5.3) 2 işletim sistemi × 3
+  7. **Bağımlılık matrisi** (G-I10): F1–F3'ün bütün çalışma anı bağımlılıkları ve geliştirme araçları (mutmut dahil) (mimari §5.3) 2 işletim sistemi × 3
      Python hücresinde kurulup içe aktarılıyor mu. Olmayan hücre sahibe sorulur (K11 değişir).
-  7. **Ağ engeli düzeneği** (G-I2, mimari §6.14): ana süreç, alt süreç (`sitecustomize`), Linux'ta ağ ad alanı
-     denemesi.
-  8. **Altın set şeması** (G-I1, mimari §6.16) ve doğru cevap kuralı; ilk satırlar envanterden.
-  9. CI iskeleti: ruff, pytest (Hypothesis dahil), import-linter, mypy (güven tabanı), ağ engeli düzeneği.
-  10. Birincil kaynak ve deney doğrulamaları: D-10 (Pydantic 2.14 `frozen`), z3-solver 5.x ile Faz 1 karşı
+  8. **Ağ engeli düzeneği** (G-I2, mimari §6.14): ana süreç, alt süreç (runner'ın açık önyüklemesi), Linux'ta ağ ad
+     alanı denemesi (`unshare -rn`; olmazsa `sudo unshare -n`).
+  9. **Altın set şeması** (G-I1, mimari §6.16) ve doğru cevap kuralı; ilk satırlar envanterden.
+  10. CI iskeleti: ruff, pytest (Hypothesis dahil), import-linter, mypy (güven tabanı), ağ engeli düzeneği.
+  11. Birincil kaynak ve deney doğrulamaları: ayrıştırıcı çökme eşiklerinin Python 3.15'te yeniden ölçümü (kanıt
+      betiği 3.15'te çıkış kodu 0 vermeli); D-10 (Pydantic 2.14 `frozen`), z3-solver 5.x ile Faz 1 karşı
       örnekleri.
-  11. README durum notu (yapıldı); tam metin F5'te.
+  12. README durum notu (yapıldı); tam metin F5'te.
 - **Bağımlılık:** yok.
 - **Çıktı:** güncel belgeler, dondurulmuş v1 envanteri, yeniden yazılmış F1 planı, CI'dan geçen boş paket iskeleti.
 - **Testler:** ağ engeli düzeneğinin kendi testi; boş paketin CI'da çalışması.
@@ -110,8 +138,10 @@ büyütülebilir.
   - Bağımlılık matrisinin 6 hücresi de dolu (kuruldu / kurulamadı + neden); kurulamayan hücre için sahip kararı
     karar kaydında.
   - Ağ engeli: ana süreçte ve alt süreçte bilerek açılan bağlantı testleri düşüyor (2/2).
-  - Envanterin her satırında yukarıdaki yedi alan dolu; finans satırları için sahip onayı karar kaydında.
+  - Envanterin her satırında yukarıdaki altı alan dolu; finans satırları için sahip onayı karar kaydında.
   - D-10 ve z3 5.x sonuçları karar kaydında, kaynakla.
+  - Uygulama sözleşmesinin 11 bölümünün her biri F1 planında en az bir göreve eşlenmiş; F1 planında "F1'de
+    karar verilir" türü boş bırakılmış karar yok (yalnızca sayısal değerler ölçümle F1'de sabitlenebilir).
 
 ### F1 — Çekirdek güven tabanı
 
@@ -154,6 +184,8 @@ büyütülebilir.
   - Köprü: geri yazılan ifade yeniden ayrıştırıldığında IR özeti değişmiyor.
   - Rapor kutusu: dört alan şeması; "harcama: yok" satırı (G-I15d).
   - Kaynak sınırı: sınırı aşan çözücü `REFUSED(RESOURCE_LIMIT)` veriyor ve süreç ağacında artık süreç kalmıyor.
+  - Ayrıştırıcı: kanıt betiğindeki 21 vaka ve çökme eşiklerinin üstündeki girdiler (5.975 tekli operatör, 2.989
+    halkalı üs zinciri, 201 parantez) yakalanmamış hata olmadan `PARSE_REJECTED` ya da `RESOURCE_LIMIT` veriyor.
 - **Kabul ölçütleri:**
   - Sahte sertifika matrisinde reddedilen / toplam = 1.
   - Altın sette (F1 kümesi) yanlış `CERTIFIED` = 0, yanlış `CROSS_VALIDATED` = 0, dönen `PROVEN` = 0.
@@ -190,15 +222,18 @@ büyütülebilir.
   - Sahibin istemcilerinde (Claude Code CLI ve VS Code eklentisi) `rigor_solve` ile R1'den bir örnek çalıştı;
     sonuç yerel kabul kaydında.
 
-### F3 — Roket paketi (R1–R11)
+### F3 — Roket paketi (R1–R10)
 
 - **Kapsam:** `rocket` modülü; sahibin roket hesapları.
 - **İşler:**
-  1. Ölçüm kümelerini sabitlemek: envanterden R1–R11 altın satırları, okuyucu bozuk dosya kümesi.
-  2. Okuyucular: `.eng`, xlsx (bağımlılık seçimi, mimari §5.3), CSV; dosya özeti ve satır konumu (`USER_FILE`).
+  1. Ölçüm kümelerini sabitlemek: envanterden R1–R10 altın satırları, okuyucu bozuk dosya kümesi.
+  2. Okuyucular: `.eng`, xlsx (bağımlılık seçimi, mimari §5.3), CSV; dosya özeti ve satır konumu (`USER_FILE`); `.eng` için yalnızca CR satır sonu
+     desteği ve eğri başında örtük `(0, 0)` noktası sorusu (2026-11-18: takımın M1850 dosyasında toplam impuls
+     noktayla 7649,3 N·s, noktasız 7524,0 N·s). Test dosyaları depoda tutulursa `.gitignore`'daki `*.xlsx` kuralına
+     `tests/` istisnası gerekir (sahip onayıyla); yoksa test sırasında üretilir.
   3. Model kütüphanesi: Barrowman (R3), ISA (R7), ideal gaz (R8); sürümlü ve adlandırılmış (K10).
   4. `Table` ve aralıklı girdi için motor tarafı (IR düğümleri F1'de).
-  5. ODE: IR → SciPy ve IR → mpmath ayrı derleyici modülleri; iki yolun her birinde adım yarılama; R5 ve R6 için 3
+  5. ODE: IR → SciPy ve IR → mpmath ayrı derleyici modülleri; iki yolun her birinde adım yarılama; R5 için 1B ODE, R6 için 3
      serbestlik dereceli nokta kütle (eski §5.3). mpmath yolunun R6 ölçeğinde süre ve doğruluk ölçümü **[V]**.
   6. OpenRocket simülasyon CSV'si ile karşılaştırma raporu (K17).
 - **Bağımlılık:** F2. IR'a ya da denetleyiciye dokunan bir değişiklik gerekirse `schema_version` artar ve K-1
@@ -212,7 +247,7 @@ büyütülebilir.
     özeti rapora yazılıyor.
   - Sahibin dosyalarının yapay eşdeğerleri (aynı şema, uydurma değerler) CI'da.
 - **Kabul ölçütleri:**
-  - R1–R11 altın satırlarının hepsi envanterdeki etiketi alıyor; bozuk satırların hepsi yakalanıyor.
+  - R1–R10 altın satırlarının hepsi envanterdeki etiketi alıyor; bozuk satırların hepsi yakalanıyor.
   - Bozuk dosya kümesinde olumlu etiket = 0.
   - Sahibin gerçek motor ve kütle bütçesi dosyalarıyla yerel kabul kaydı.
   - OpenRocket CSV karşılaştırması en az bir örnekte rapor üretiyor; fark etiketi değiştirmiyor.
@@ -263,7 +298,8 @@ büyütülebilir.
      (python-flint LGPL bileşeni).
   4. Ajanlar için kullanım dosyası (Ö-3-7): araçlar, ret kodları, "eksik değeri uydurma, kullanıcıya sor" kuralı.
   5. Sürüm: `development` → `main` PR'ı, `v1.0.0` etiketi.
-- **Bağımlılık:** F3 ve F4.
+- **Bağımlılık:** F3 ve F4; sahibin gerçek takım verileriyle F3 ve F4 yerel kabul kayıtları (S-34, S-36). Veriler
+  gelmeden F5'in işleri yapılabilir, ama `v1.0.0` etiketi verilmez.
 - **Çıktı:** `v1.0.0`.
 - **Testler:** v1 altın setinin tamamı; sekiz güvenlik vakası; temiz bir macOS ve Linux makinesinde README'deki
   kurulum adımlarının birebir çalıştırılması.
@@ -387,6 +423,7 @@ Her kalem ayrı ve kendi bağımlılığıyla:
 | Windows (S-27) | F2; onay için F6 | Windows'ta gerçek bir onay bağdaştırıcısı sınanmış; yoksa onay gerektiren işlem yok |
 | Birinci sınıf İngilizce | F7 (anlatım) | Rapor ve kutu iki dilde aynı alanları taşıyor |
 | DeepSeek Harness (S-6, A-9) | F6 | İsteğe bağlı istemci; çekirdek bağımlılığı değil |
+| Roket R11 (S-33) | F3 | PMF oranı ve ilave puan bantları; yalnızca A6/A7 kategorisi için gerekli |
 | Roket R12–R14 | F3; R13 için Cantera ve bağımsız ikinci yol | Her biri eski §5.3'teki etiket sınırıyla |
 | Web arayüzü (istenirse) | F6 (onay ekranı) | Tarayıcı test aracı olarak Playwright seçeneklerinden biri; tasarım için Frontend Design (mimari §5.4) |
 
